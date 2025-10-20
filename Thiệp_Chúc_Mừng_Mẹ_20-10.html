@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chúc mừng Mẹ 20-10</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{ --bg:#FFF7F3; --accent:#FF6B6B; --rose:#FF8FA3; --card:#ffffff; --muted:#6b6b6b }
+    *{box-sizing:border-box}
+    html,body{height:100%; margin:0; font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background: radial-gradient(circle at 10% 10%, #fff6f5, var(--bg)); color:#222}
+    .wrap{min-height:100vh; display:flex; align-items:center; justify-content:center; padding:40px}
+    .card{width:920px; max-width:95%; background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.98)); border-radius:18px; box-shadow:0 10px 30px rgba(0,0,0,0.08); overflow:hidden; position:relative; padding:28px;}
+    header{display:flex; gap:20px; align-items:center}
+    .title{font-size:28px; font-weight:800; color:var(--accent)}
+    .subtitle{font-size:14px; color:var(--muted)}
+
+    /* Flower area */
+    .stage{display:flex; gap:40px; margin-top:18px; align-items:center}
+    .left{flex:1}
+    .right{width:420px; display:flex; align-items:center; justify-content:center; position:relative}
+
+    /* Stylized flower */
+    .flower{width:220px; height:220px; position:relative; margin:0 auto; transform-origin:center;}
+    .petal{position:absolute; left:50%; top:50%; width:110px; height:140px; margin-left:-55px; margin-top:-70px; border-radius:60% 60% 10% 10%; background:linear-gradient(180deg,var(--rose),var(--accent)); transform-origin:50% 85%; box-shadow:0 6px 18px rgba(255,100,120,0.18)}
+    /* create 8 petals rotated */
+    .petal:nth-child(1){transform:rotate(0deg) translateY(-10px) scale(.95)}
+    .petal:nth-child(2){transform:rotate(45deg) translateY(-8px) scale(.95)}
+    .petal:nth-child(3){transform:rotate(90deg) translateY(-6px) scale(.95)}
+    .petal:nth-child(4){transform:rotate(135deg) translateY(-4px) scale(.95)}
+    .petal:nth-child(5){transform:rotate(180deg) translateY(-2px) scale(.95)}
+    .petal:nth-child(6){transform:rotate(225deg) translateY(0px) scale(.95)}
+    .petal:nth-child(7){transform:rotate(270deg) translateY(4px) scale(.95)}
+    .petal:nth-child(8){transform:rotate(315deg) translateY(6px) scale(.95)}
+    .center{position:absolute; left:50%; top:50%; width:78px; height:78px; margin-left:-39px; margin-top:-39px; border-radius:50%; background: radial-gradient(circle at 30% 30%, #fff6e6, #ffd18f); box-shadow:inset 0 -6px 10px rgba(0,0,0,0.06)}
+
+    /* gentle bob animation */
+    @keyframes bob {0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(1deg)}100%{transform:translateY(0) rotate(0)}}
+    .flower{animation:bob 4s ease-in-out infinite}
+
+    /* Floating petals released */
+    .petal.fly{animation:flyAway 3.6s ease-in forwards}
+    @keyframes flyAway{0%{opacity:1; transform:translateY(0) rotate(0)}100%{opacity:0; transform:translateY(-220px) rotate(720deg) scale(.4)}}
+
+    /* Confetti canvas cover */
+    canvas{position:absolute; inset:0; pointer-events:none}
+
+    /* Letter */
+    .letter-wrap{display:flex; gap:12px; align-items:center}
+    .letter{width:220px; height:140px; background:linear-gradient(180deg,#fff,#fffefc); border-radius:12px; box-shadow:0 8px 22px rgba(0,0,0,0.12); border:1px solid rgba(0,0,0,0.04); display:flex; flex-direction:column; justify-content:center; align-items:center; position:relative; cursor:pointer}
+    .letter .seal{position:absolute; right:18px; top:18px; background:var(--accent); color:#fff; padding:6px 10px; border-radius:999px; font-weight:700; font-size:12px}
+    .letter .title-l{font-weight:700; color:var(--accent); font-size:16px}
+    .btn{margin-top:10px; background:transparent; border:2px dashed var(--rose); padding:8px 12px; border-radius:8px; font-weight:700; cursor:pointer}
+
+    /* modal */
+    .overlay{position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,0.45); z-index:40}
+    .overlay.show{display:flex}
+    .modal{width:92%; max-width:640px; background:var(--card); border-radius:14px; padding:24px; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,0.2)}
+    .modal h2{margin:0 0 6px; color:var(--accent); font-size:22px}
+    .modal p{color:#222; font-size:18px}
+    .close{margin-top:18px; background:var(--accent); color:#fff; padding:10px 14px; border-radius:10px; border:none; font-weight:700; cursor:pointer}
+
+    /* small responsive */
+    @media (max-width:880px){ .stage{flex-direction:column-reverse; gap:18px} .right{width:100%} }
+
+    /* fireworks bursts (small circles) */
+    .firework{position:absolute; width:12px; height:12px; border-radius:50%; background:var(--accent); box-shadow:0 0 18px rgba(255,100,120,0.9); opacity:0}
+    .burst{animation:burst 900ms ease-out forwards}
+    @keyframes burst{0%{opacity:1; transform:translate(0,0) scale(1)}100%{opacity:0; transform:translate(0,-160px) scale(.2)}}
+
+  </style>
+</head>
+<body>
+  <!-- Hidden audio: royalty-free sample from Pixabay. Replace with any other mp3 if you want. -->
+  <audio id="bgm" loop preload="auto" style="display:none">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5c9d2fa1d5.mp3?filename=summer-116915.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="wrap">
+    <div class="card">
+      <header>
+        <div>
+          <div class="title">Chúc mừng ngày Phụ nữ Việt Nam 20-10</div>
+          <div class="subtitle">Gửi Mẹ yêu thương — Bấm lá thư để nhận lời chúc</div>
+        </div>
+      </header>
+
+      <div class="stage">
+        <div class="left">
+          <h3 style="margin:0 0 8px;">Một bông hoa nhỏ dành tặng Mẹ 🌷</h3>
+          <p style="margin:0 0 18px; color:var(--muted)">Con chúc Mẹ luôn khỏe, luôn xinh và tràn đầy hạnh phúc.</p>
+
+          <div class="letter-wrap">
+            <div class="letter" id="letter">
+              <div class="seal">Bấm vào đây</div>
+              <div class="title-l">Thư gửi Mẹ</div>
+              <button class="btn" onclick="openMessage(event)">Bấm vào đây</button>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px; margin-left:8px">
+              <button id="flowerBtn" class="btn" style="border-style:solid;">Tung hoa</button>
+              <button id="fireBtn" class="btn">Pháo hoa</button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="right">
+          <div class="flower" id="flower">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="center"></div>
+          </div>
+          <canvas id="confettiCanvas"></canvas>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="modal" role="dialog" aria-modal="true">
+      <h2>Lời chúc dành cho Mẹ</h2>
+      <p id="wishText">Con chúc mẹ có một ngày 20-10 thật nhiều niềm vui, mãi xinh đẹp và gặp nhiều may mắn.</p>
+      <button class="close" onclick="closeModal()">Đóng</button>
+    </div>
+  </div>
+
+  <script>
+    // Open modal (letter)
+    function openMessage(e){
+      e.stopPropagation();
+      document.getElementById('overlay').classList.add('show');
+      // play hidden bgm (will only start after user interaction)
+      const bgm = document.getElementById('bgm');
+      if(bgm){
+        bgm.currentTime = 0;
+        bgm.play().catch(()=>{/* autoplay may be blocked until user gesture; click already counts */});
+      }
+      // tiny celebration
+      launchConfetti(60);
+      tinyBursts();
+    }
+    function closeModal(){ document.getElementById('overlay').classList.remove('show'); }
+
+    // Flower petals fly
+    document.getElementById('flowerBtn').addEventListener('click', ()=>{
+      const petals = document.querySelectorAll('.flower .petal');
+      petals.forEach((p, i)=>{
+        setTimeout(()=>{ p.classList.add('fly'); }, i*100);
+      });
+      // after flying, respawn petals
+      setTimeout(()=>{
+        document.getElementById('flower').innerHTML = '';
+        for(let k=0;k<8;k++){
+          const d = document.createElement('div'); d.className='petal';
+          document.getElementById('flower').appendChild(d);
+        }
+        const c = document.createElement('div'); c.className='center'; document.getElementById('flower').appendChild(c);
+      }, 2400);
+
+      // sprinkle confetti too
+      launchConfetti(80);
+    });
+
+    // Fireworks / bursts
+    document.getElementById('fireBtn').addEventListener('click', ()=>{
+      tinyBursts(true);
+      launchConfetti(140);
+    });
+
+    // minimal confetti implementation using canvas
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, confetti = [];
+    function resize(){ W = canvas.width = canvas.clientWidth; H = canvas.height = canvas.clientHeight; }
+    window.addEventListener('resize', resize); resize();
+
+    function random(min,max){ return Math.random()*(max-min)+min }
+    function launchConfetti(count){
+      for(let i=0;i<count;i++){
+        confetti.push({x: random(0,W), y: random(-H,0), vx: random(-1.6,1.6), vy: random(1,4), r: random(4,8), rot: random(0,360), vr: random(-6,6), color: `hsl(${Math.floor(random(0,360))}deg 85% 60%)`, life: random(60,160)});
+      }
+      if(!animating) animate();
+    }
+    let animating=false;
+    function animate(){ animating=true; ctx.clearRect(0,0,W,H); for(let i=confetti.length-1;i>=0;i--){ const p=confetti[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.04; p.rot += p.vr*0.02; p.life--; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180); ctx.fillStyle = p.color; ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6); ctx.restore(); if(p.y>H+50 || p.life<=0) confetti.splice(i,1); }
+      if(confetti.length>0) requestAnimationFrame(animate); else animating=false;
+    }
+
+    // small fireworks bursts made of DOM circles
+    function tinyBursts(topOnly){
+      const container = document.querySelector('.right');
+      for(let b=0;b<6;b++){
+        const dot = document.createElement('div'); dot.className='firework'; container.appendChild(dot);
+        dot.style.left = (40 + Math.random()*340) + 'px';
+        dot.style.top = (80 + Math.random()*20) + 'px';
+        dot.style.background = `hsl(${Math.floor(Math.random()*360)}deg 80% 60%)`;
+        dot.classList.add('burst');
+        setTimeout(()=>{ dot.remove(); }, 1000);
+      }
+    }
+
+    // close modal on click outside
+    document.getElementById('overlay').addEventListener('click', (e)=>{ if(e.target.id==='overlay') closeModal(); });
+
+    // accessibility: open with keyboard when letter focused
+    const letter = document.getElementById('letter');
+    letter.setAttribute('tabindex','0');
+    letter.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' || e.key === ' ') openMessage(e); });
+
+    // initial gentle intro confetti
+    setTimeout(()=>{ launchConfetti(30); }, 600);
+
+  </script>
+</body>
+</html>
